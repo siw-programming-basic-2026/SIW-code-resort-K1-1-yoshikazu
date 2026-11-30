@@ -18,11 +18,19 @@ def handle_arrival(casino_map, player):
     """移動成功後、到着した場所のイベントを1回実行する。 / Run one arrival event after a successful move."""
     # TODO 1: playerのx/yで現在地のマスを取得し、B/P/S/Rなら案内を表示する。
     # Read casino_map[y][x]; show GAME_GUIDES[tile] and the later-step notice for B/P/S/R.
-    # TODO 2: C/Fなら施設を取り出し、確認して購入する。辞退時は「利用しませんでした。」。
-    # For C/F, call confirm_purchase and purchase; print a message when declined.
-    # 通路など施設以外では何もしない。マップ・設定辞書は変更しない。
-    # Do nothing on other tiles. Do not modify the map or settings.
-    pass
+    tile=casino_map[player['y']][player['y']]
+    if tile in GAME_GUIDES:
+        print(GAME_GUIDES[tile])
+        print("このゲームは次回以降で実装します")
+        return
+    facility = FACILITIES.get(tile)
+    if facility is None:
+        return
+    if confirm_purchase(facility):
+        purchase(player,facility)
+    else:
+        print("利用しませんでした")
+
 
 
 def confirm_purchase(facility):
