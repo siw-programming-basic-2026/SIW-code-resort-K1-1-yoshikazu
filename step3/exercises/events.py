@@ -55,17 +55,18 @@ def purchase(player, facility):
     before_value = player[stat]
 
     # TODO 4: 所持金が価格より少ないか判定する。今は購入をすべて拒否する。 / TODO 4: Check whether money is less than the price. Currently all purchases are rejected.
-    if True:
+    if player["money"] < price:
         print("チップが不足しています。購入できません。")
         print(f"所持金: {before_money} → {player['money']}")
         print(f"{facility['label']}: {before_value} → {player[stat]}")
         return False
 
     # TODO 5: 回復量を加え、100を超えない値を recovered に入れる。 / TODO 5: Add recovery, cap the value at 100 and store it in recovered.
-    recovered = before_value
+    recovered = min(100, before_value + facility["recovery"])
     # TODO 6: 所持金から価格を引き、回復後の値も player 辞書に代入する。 / TODO 6: Deduct the price and store the recovered value in the player dictionary.
     # stat には "focus" または "stamina" が入っている。 / stat contains either "focus" or "stamina".
-    pass
+    player["money"] = before_money - price
+    player[stat] = recovered
     print(f"{facility['name']}を購入しました。")
     print(f"所持金: {before_money} → {player['money']}")
     print(f"{facility['label']}: {before_value} → {player[stat]}")
