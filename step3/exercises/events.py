@@ -34,10 +34,17 @@ def handle_arrival(casino_map, player):
 
 
 def confirm_purchase(facility):
-    # TODO 3: y/nで確認する。空白・大文字を吸収し、不正入力は再確認する。
-    # Ask for y/n, normalize whitespace/case and retry invalid input.
-    # yならTrue、nならFalseを返す。 / Return True for y and False for n.
-    return False
+    while True:
+        answer = input(
+            f"{facility['name']}を利用しますか？"
+            f"（{facility['price']}チップ、{facility['label']}+{facility['recovery']}） y/n > "
+        ).strip().lower()
+        if answer == "y":
+            return True
+        if answer == "n":
+            return False
+        print("y または n を入力してください。")
+
 
 
 def purchase(player, facility):
