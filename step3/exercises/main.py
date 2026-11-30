@@ -39,5 +39,5 @@ def main(redraw=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--redraw", action="store_true", help="移動ごとに画面を描き直す")
-    main(redraw=parser.parse_args().redraw)
+    parser.add_argument("--refresh", action="store_true", help="移動ごとに画面を描き直す")
+    main(redraw=parser.parse_args().refresh)

@@ -18,7 +18,7 @@ def handle_arrival(casino_map, player):
     """移動成功後、到着した場所のイベントを1回実行する。 / Run one arrival event after a successful move."""
     # TODO 1: playerのx/yで現在地のマスを取得し、B/P/S/Rなら案内を表示する。
     # Read casino_map[y][x]; show GAME_GUIDES[tile] and the later-step notice for B/P/S/R.
-    tile=casino_map[player['y']][player['y']]
+    tile=casino_map[player['y']][player['x']]
     if tile in GAME_GUIDES:
         print(GAME_GUIDES[tile])
         print("このゲームは次回以降で実装します")
