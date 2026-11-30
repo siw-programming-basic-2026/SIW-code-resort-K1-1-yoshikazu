@@ -18,6 +18,7 @@ def handle_command(casino_map, player, command):
     elif move_player(casino_map, player, movement):
         print("移動しました。")
         # TODO 7: 移動成功時だけ到着イベントを呼び出す。 / Call the arrival event only after a successful move.
+        handle_arrival(casino_map, player)
     else:
         print("壁またはマップ外には移動できません。")
     return True
