@@ -14,3 +14,11 @@ Complete TODOs R, C and 1–4 in games/slot.py. The unfinished version supports 
 
 学習順はrandom → count() → max() → count_numbers() → judge_numbers()です。[Tips](../tips.md)も参照してください。
 Learn random → count() → max() → count_numbers() → judge_numbers(). See [Tips](../tips.md).
+
+
+## 今後実装したい機能
+
+- 絵柄を増やしたい
+- 組み合わせで点数を変えてみたい
+- 目押しができるようにしたい
+- 豪華な装飾を施したい
