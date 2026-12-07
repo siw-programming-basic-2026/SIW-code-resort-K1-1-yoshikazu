@@ -23,11 +23,14 @@ def handle_slot(player):
     if player["chips"] < BET:
         print("チップが不足しています。スロットには100チップ必要です。")
         return
+    
+    #遊ばない場合はここがTrueになります。
     if not confirm_slot():
         print("遊びませんでした。")
         return
 
-    result = play_slot()
+    result = play_slot() #ここがslotの起点になります。
+
     if result is None:
         print("スロットのTODOが未完成です。チップは変更しません。")
         return
@@ -36,6 +39,8 @@ def handle_slot(player):
     print(f"結果: {result}")
     print(f"所持チップ: {before_chips} → {player['chips']}")
 
+    #再帰的に実行する
+    handle_slot(player)
 
 def handle_command(casino_map, player, command):
     """続ける場合は True、終了する場合は False を返す。 / Return True to continue, or False to quit."""
