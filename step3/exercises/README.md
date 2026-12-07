@@ -9,3 +9,7 @@ events.pyのTODO 1〜6とcommands.pyのTODO 7を実装します。最初は移�
 
 Run `python main.py` here. See the [lesson guide](../README.md) for location events and checks.
 The student version requires TODOs 1–6 in events.py and TODO 7 in commands.py.
+
+
+20261207
+step4の実装を頑張るぜ
